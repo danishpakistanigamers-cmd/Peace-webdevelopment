@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peace Web Development | Premium Tech Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Premium Global Variables - Minimalist Flexible Base Theme Setup */
+        :root {
+            --primary: #ffffff;
+            --primary-glow: rgba(255, 255, 255, 0.15);
+            --whatsapp: #ffffff;
+            --whatsapp-glow: rgba(255, 255, 255, 0.1);
+            --accent: #888888;
+            --dark-bg: #0a0a0a;
+            --card-dark: rgba(20, 20, 20, 0.8);
+            --text-dark: #ffffff;
+            --text-dark-muted: #8c8c8c;
+            --border-dark: rgba(255, 255, 255, 0.1);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            
+            /* Interactive State Background System Mapping */
+            --bg-current: var(--dark-bg);
+            --card-current: var(--card-dark);
+            --text-current: var(--text-dark);
+            --muted-current: var(--text-dark-muted);
+            --border-current: var(--border-dark);
+            --weather-color: rgba(255, 255, 255, 0.4);
+            --nav-bg: rgba(10, 10, 10, 0.85);
+            --invert: 0;
+        }
+
+        /* Fully Managed Light Mode Variable Sets mapping natively */
+        [data-theme="light"] {
+            --bg-current: #f4f4f6;
+            --card-current: rgba(255, 255, 255, 0.95);
+            --text-current: #121214;
+            --muted-current: #65656c;
+            --border-current: rgba(0, 0, 0, 0.08);
+            --weather-color: rgba(0, 0, 0, 0.15);
+            --nav-bg: rgba(244, 244, 246, 0.85);
+            --primary-glow: rgba(0, 0, 0, 0.05);
+            --invert: 1;
+        }
+
+        /* --- Premium Opening Animation CSS --- */
+        .portal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+            overflow: hidden;
+        }
+
+        .portal-curtain-left,
+        .portal-curtain-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: #0a0a0a;
+            transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .portal-curtain-left { left: 0; transform: translateX(0); }
+        .portal-curtain-right { right: 0; transform: translateX(0); }
+
+        .portal-center-stage {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .portal-logo-glow { animation: portalPulseGlow 2s infinite ease-in-out; }
+
+        .portal-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            color: #ffffff;
+            margin: 0;
+            padding-left: 0.25em;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: portalFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+        }
+
+        .portal-subtitle-line {
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+            margin: 16px auto;
+            animation: portalExpandLine 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.6s;
+        }
+
+        .portal-loading-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #666666;
+            opacity: 0;
+            animation: portalFadeIn 0.5s ease forwards 0.9s;
+        }
+
+        .portal-overlay.is-opened { pointer-events: none; }
+        .portal-overlay.is-opened .portal-center-stage { opacity: 0; transform: scale(0.95); transition: opacity 0.4s ease, transform 0.4s ease; }
+        .portal-overlay.is-opened .portal-curtain-left { transform: translateX(-100%); }
+        .portal-overlay.is-opened .portal-curtain-right { transform: translateX(100%); }
+
+        @keyframes portalFadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes portalExpandLine { to { width: 180px; } }
+        @keyframes portalFadeIn { to { opacity: 1; } }
+        @keyframes portalPulseGlow { 0%, 100% { filter: drop-shadow(0 0 0px rgba(255,255,255,0)); } 50% { filter: drop-shadow(0 0 15px rgba(255,255,255,0.2)); } }
+
+        /* Progress Loader Line Matrix Layout */
+        #topProgressLine {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #888888, #ffffff, #888888);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.4s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-current);
+            color: var(--text-current);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        .top-bar {
+            background: #000000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #8c8c8c;
+            padding: 10px 0;
+            position: relative;
+            z-index: 101;
+        }
+
+        .top-bar-container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .top-bar-link {
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px dashed #8c8c8c;
+        }
+
+        #weatherCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-current);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--text-current);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+
+        .logo span {
+            color: var(--muted-current);
+            font-weight: 400;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-toggle-btn {
+            background: var(--card-current);
+            border: 1px solid var(--border-current);
+            color: var(--text-current);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
+            border-color: var(--text-current);
+        }
+
+        .hero {
+            padding: 120px 0 40px;
+            text-align: center;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-current);
+            border: 1px solid var(--border-current);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-current);
+            line-height: 1.15;
+            max-width: 900px;
+            margin: 0 auto 24px;
+            letter-spacing: -0.04em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff, #666666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        [data-theme="light"] .text-gradient {
+            background: linear-gradient(135deg, #000000, #777777);
+            -webkit-background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted-current);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 500;
+            min-height: 1.6em;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--text-current);
+            margin-left: 4px;
+            animation: blinkCursor 0.8s infinite;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--text-current);
+            color: var(--bg-current);
+            box-shadow: 0 10px 25px -5px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: transparent;
+            color: var(--text-current);
+            border-color: var(--text-current);
+        }
+
+        .btn-whatsapp {
+            background: transparent;
+            color: var(--text-current);
+            border: 1px solid var(--border-current);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            background: var(--text-current);
+            color: var(--bg-current);
+        }
+
+        .btn-secondary {
+            background: rgba(128,128,128,0.05);
+            color: var(--text-current);
+            border: 1px solid var(--border-current);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-current);
+            color: var(--bg-current);
+            transform: translateY(-3px);
+        }
+
+        .social-channels-container { margin-bottom: 24px; }
+        .social-channels-label { font-size: 0.8rem; font-weight: 700; color: var(--muted-current); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+        .social-channels-row { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        .btn-social {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 12px;
+            background: rgba(128, 128, 128, 0.05);
+            border: 1px solid var(--border-current);
+            color: var(--text-current);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-social:hover {
+            background: var(--text-current);
+            color: var(--bg-current);
+            transform: translateY(-2px);
+        }
+
+        .weather-toggle-container { margin-bottom: 48px; }
+        .weather-toggle-btn {
+            background: var(--card-current);
+            border: 1px solid var(--border-current);
+            color: var(--text-current);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .weather-toggle-btn:hover { border-color: var(--text-current); transform: scale(1.02); }
+        .weather-toggle-btn.active-weather { background: var(--text-current); color: var(--bg-current); border-color: var(--text-current); }
+
+        .portfolio-showcase-grid { display: flex; flex-direction: column; gap: 48px; max-width: 950px; margin: 0 auto; }
+        .portfolio-project-card { background: var(--card-current); border: 1px solid var(--border-current); border-radius: var(--radius-lg); overflow: hidden; backdrop-filter: blur(16px); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15); transition: var(--transition); }
+        .project-mockup-window { background: rgba(128,128,128,0.08); border-bottom: 1px solid var(--border-current); padding: 12px 20px; display: flex; align-items: center; gap: 8px; }
+        .project-mockup-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted-current); opacity: 0.5; }
+        .project-mockup-address { background: var(--bg-current); border-radius: 6px; flex-grow: 1; margin-left: 16px; padding: 4px 14px; font-size: 0.8rem; color: var(--muted-current); border: 1px solid var(--border-current); }
+        .project-display-frame { position: relative; background: #050505; min-height: 300px; padding: 40px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        
+        .display-bg-piano { background: radial-gradient(circle at center, #16161a 0%, #050507 100%); }
+        .interactive-piano-suite { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: #111113; padding: 24px; width: 100%; max-width: 580px; box-shadow: 0 25px 50px rgba(0,0,0,0.7); }
+        .piano-keys-row { display: flex; background: #000000; padding: 6px; border-radius: 8px; position: relative; justify-content: center; }
+        
+        .piano-key-white {
+            background: #ffffff;
+            width: 36px;
+            height: 130px;
+            margin: 2px;
+            border-radius: 0 0 4px 4px;
+            position: relative;
+            cursor: pointer;
+            z-index: 1;
+            transition: background 0.1s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            color: #ccc;
+            font-size: 0.7rem;
+            font-weight: 700;
+            user-select: none;
+        }
+
+        .piano-key-white:active, .piano-key-white.active-key { background: #e5e5e5; height: 128px; box-shadow: inset 0 0 10px rgba(0,0,0,0.2); }
+
+        .piano-key-black {
+            background: #1a1a1a;
+            width: 22px;
+            height: 80px;
+            margin-left: -13px;
+            margin-right: -13px;
+            z-index: 5;
+            cursor: pointer;
+            border-radius: 0 0 3px 3px;
+            transition: background 0.1s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 6px;
+            color: #888;
+            font-size: 0.6rem;
+            user-select: none;
+            border: 1px solid #000;
+        }
+
+        .piano-key-black:active, .piano-key-black.active-key { background: #444444; }
+
+        .display-bg-racing { background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1617469767053-d3b523a0b982?q=80&w=800&auto=format&fit=crop') center/cover; }
+        .racing-heading-accent { font-size: 2.6rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; text-shadow: 0 0 25px rgba(255,255,255,0.3); }
+        .showcase-action-btn { margin-top: 14px; padding: 8px 16px; font-size: 0.8rem; border-radius: 8px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; font-weight: 700; transition: var(--transition); }
+        .showcase-action-btn:hover { background: #ffffff; color: #000000; }
+
+        .display-bg-peace { background: #ffffff; }
+        .peace-mockup-text { color: #000000; font-weight: 800; font-size: 2.2rem; letter-spacing: -0.02em; }
+        .peace-mockup-accent { color: #10b981; }
+
+        .project-info-panel { padding: 24px 32px; background: rgba(128,128,128,0.03); border-top: 1px solid var(--border-current); }
+        .project-meta-tag { font-size: 0.75rem; font-weight: 700; color: var(--muted-current); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .project-title-text { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--text-current); }
+        .project-desc-text { color: var(--muted-current); font-size: 0.9rem; line-height: 1.6; }
+
+        .calculator-card-box { background: var(--card-current); border: 1px solid var(--border-current); border-radius: var(--radius-lg); padding: 40px; max-width: 750px; margin: 0 auto; backdrop-filter: blur(16px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .calc-slider-wrapper { margin-bottom: 32px; }
+        .calc-label-row { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px; font-size: 0.95rem; }
+        
+        .calc-range-input { width: 100%; -webkit-appearance: none; background: var(--border-current); height: 6px; border-radius: 10px; outline: none; }
+        .calc-range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--text-current); cursor: pointer; transition: transform 0.1s; }
+        .calc-range-input::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        .calc-checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 36px; }
+        .calc-check-label { display: flex; align-items: center; gap: 12px; background: rgba(128,128,128,0.04); border: 1px solid var(--border-current); padding: 16px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 0.9rem; user-select: none; transition: var(--transition); }
+        .calc-check-label:hover { border-color: var(--text-current); }
+        .calc-check-label input { accent-color: var(--text-current); width: 16px; height: 16px; }
+
+        .calc-total-banner { background: var(--text-current); color: var(--bg-current); padding: 24px; border-radius: var(--radius-md); text-align: center; }
+        .calc-total-price { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; }
+
+        #clipboardNotification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--text-current);
+            color: var(--bg-current);
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+        }
+
+        #clipboardNotification.show-notice { transform: translateY(0); opacity: 1; }
+
+        .global-modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; backdrop-filter: blur(10px); }
+        .global-modal-overlay.active-modal { opacity: 1; pointer-events: auto; }
+        .modal-body-container { background: #111113; color: #ffffff; border: 1px solid rgba(255,255,255,0.1); padding: 40px; border-radius: var(--radius-lg); max-width: 600px; width: 90%; position: relative; transform: translateY(30px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .global-modal-overlay.active-modal .modal-body-container { transform: translateY(0); }
+        .modal-close-trigger { position: absolute; top: 20px; right: 24px; font-size: 1.5rem; cursor: pointer; color: #8c8c8c; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-bottom: 60px; }
+        .stat-card { background: var(--card-current); border: 1px solid var(--border-current); padding: 32px; border-radius: var(--radius-md); text-align: center; backdrop-filter: blur(16px); }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--text-current); margin-bottom: 4px; }
+        .stat-label { font-size: 0.9rem; color: var(--muted-current); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+        .section { padding: 90px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.6rem; color: var(--text-current); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+        .section-header p { color: var(--muted-current); font-size: 1.1rem; font-weight: 500; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .card { background: var(--card-current); border: 1px solid var(--border-current); padding: 48px 40px; border-radius: var(--radius-lg); backdrop-filter: blur(16px); transition: var(--transition); }
+        .card:hover { transform: translateY(-8px); border-color: var(--text-current); }
+        .card-icon { font-size: 2.2rem; margin-bottom: 28px; display: inline-block; background: rgba(128, 128, 128, 0.08); width: 64px; height: 64px; text-align: center; line-height: 64px; border-radius: var(--radius-md); }
+        .card h3 { font-size: 1.4rem; color: var(--text-current); margin-bottom: 14px; font-weight: 700; }
+        .card p { color: var(--muted-current); font-size: 0.95rem; line-height: 1.7; }
+
+        .process-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; position: relative; }
+        .process-step { background: var(--card-current); border: 1px solid var(--border-current); padding: 32px; border-radius: var(--radius-md); position: relative; backdrop-filter: blur(16px); }
+        .step-number { position: absolute; top: -20px; left: 32px; background: var(--text-current); color: var(--bg-current); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+        .faq-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .faq-item { background: var(--card-current); border: 1px solid var(--border-current); border-radius: var(--radius-md); overflow: hidden; backdrop-filter: blur(16px); }
+        .faq-question { padding: 24px; font-weight: 700; font-size: 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+        .faq-answer { max-height: 0; overflow: hidden; padding: 0 24px; color: var(--muted-current); font-size: 0.95rem; transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 24px; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+        .cta-box { background: var(--text-current); color: var(--bg-current); padding: 90px 40px; border-radius: var(--radius-lg); text-align: center; position: relative; overflow: hidden; }
+        .cta-box h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; color: var(--bg-current); }
+        .cta-box p { font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; color: var(--muted-current); }
+
+        footer { border-top: 1px solid var(--border-current); padding: 40px 0; text-align: center; color: #8c8c8c; background: #000000; }
+
+        @media (max-width: 992px) { .hero h1 { font-size: 3.2rem; } .cta-box h2 { font-size: 2.4rem; } }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-header h2 { font-size: 2rem; }
+            .card { padding: 32px; }
+            .nav-buttons .btn { padding: 8px 16px; font-size: 0.8rem; }
+            .top-bar-container { justify-content: center; }
+            .piano-key-white { width: 24px; height: 100px; font-size: 0.5rem; }
+            .piano-key-black { width: 14px; height: 60px; margin-left: -8px; margin-right: -8px; font-size: 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="portalOpeningOverlay" class="portal-overlay">
+        <div class="portal-curtain-left"></div>
+        <div class="portal-curtain-right"></div>
+        <div class="portal-center-stage">
+            <div class="portal-logo-glow">
+                <h1 class="portal-title">PEACE</h1>
+                <div class="portal-subtitle-line"></div>
+                <p class="portal-loading-text">INITIALIZING CORE MATRIX...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="topProgressLine"></div>
+
+    <canvas id="weatherCanvas"></canvas>
+
+    <div class="page-content">
+        
+        <div class="top-bar">
+            <div class="container top-bar-container">
+                <span>Direct Support:</span>
+                <a href="https://wa.me/923405977754" target="_blank" class="top-bar-link">
+                    WhatsApp: 0340 5977754
+                </a>
+                <span style="color: #444;">|</span>
+                <span onclick="copyReferralLink()" style="cursor: pointer; text-decoration: underline;" title="Click to copy invite">Copy Hub Invite Link 📋</span>
+            </div>
+        </div>
+
+        <header>
+            <div class="container nav-container">
+                <a href="#" class="logo">Peace<span>WebDev</span></a>
+                <div class="nav-buttons">
+                    <button class="theme-toggle-btn" onclick="toggleThemeLayoutEngine()" id="themeIconNode" title="Switch Theme Mode">🌓</button>
+                    <a href="https://wa.me/923405977754" target="_blank" class="btn btn-whatsapp" style="padding: 10px 24px; font-size: 0.85rem; border-radius: 12px;">WhatsApp</a>
+                    <a href="https://discord.gg/CHxvv8PPH" target="_blank" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.85rem; border-radius: 12px;">Join Discord</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            
+            <section class="hero">
+                <span class="badge">Your Digital Journey Starts Here ✨</span>
+                <h1>You Dream It. <br><span class="text-gradient" id="dynamicTypeHero">We Build It.</span><span class="typing-cursor"></span></h1>
+                <p>Launch your brand, business, or project with modern, beautifully engineered custom web designs that yield actual results.</p>
+                
+                <div class="btn-group">
+                    <a href="https://discord.gg/CHxvv8PPH" target="_blank" class="btn btn-primary">Connect on Discord</a>
+                    <a href="https://wa.me/923405977754" target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                    <a href="#services" class="btn btn-secondary">Explore Work</a>
+                </div>
+
+                <div class="social-channels-container">
+                    <div class="social-channels-label">Find Us On Socials</div>
+                    <div class="social-channels-row">
+                        <a href="https://youtube.com/@peacewebdevelopment?si=Kdipl81l_CRkIz8y" target="_blank" class="btn-social">📹 YouTube</a>
+                        <a href="https://www.tiktok.com/@peacewebdevelopment?is_from_webapp=1&sender_device=pc" target="_blank" class="btn-social">🎵 TikTok</a>
+                        <a href="https://instagram.com" target="_blank" class="btn-social">📸 Instagram</a>
+                    </div>
+                </div>
+
+                <div class="weather-toggle-container">
+                    <button id="snowToggleBtn" class="weather-toggle-btn active-weather" onclick="changeWeatherSystem('snow')">❄️ Snow Mode</button>
+                    <button id="rainToggleBtn" class="weather-toggle-btn" onclick="changeWeatherSystem('rain')">🌧️ Rain Mode</button>
+                </div>
+            </section>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="discordOnlineCount">2</div>
+                    <div class="stat-label">Discord Members Online</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime Architecture</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Premium Support</div>
+                </div>
+            </div>
+
+            <section class="section" id="featured-work">
+                <div class="section-header">
+                    <h2>Our Production Showcase</h2>
+                    <p>A curated look into cutting-edge user interfaces engineered to deliver performance.</p>
+                </div>
+
+                <div class="portfolio-showcase-grid">
+                    
+                    <div class="portfolio-project-card">
+                        <div class="project-mockup-window">
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-address">https://peacewebdev.com/premium-hub</div>
+                        </div>
+                        <div class="project-display-frame display-bg-peace">
+                            <div style="text-align: left; max-width: 440px; width: 100%;">
+                                <h2 class="peace-mockup-text">Beautiful Websites.<br><span class="peace-mockup-accent">Built for Your Business.</span></h2>
+                            </div>
+                        </div>
+                        <div class="project-info-panel">
+                            <div class="project-meta-tag">Corporate Branding & Tech Portfolio</div>
+                            <div class="project-title-text">Peace Web Development Agency Hub</div>
+                            <div class="project-desc-text">A crisp, light-mode balanced design layout maximizing readability, optimized with minimalist typography frameworks and integrated live support engagement components.</div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-project-card">
+                        <div class="project-mockup-window">
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-address">https://apps.peacewebdev.com/piano-engine</div>
+                        </div>
+                        <div class="project-display-frame display-bg-piano">
+                            <div class="interactive-piano-suite">
+                                <div style="color: #d4af37; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.1em; text-align: center; margin-bottom: 16px; text-transform: uppercase;">Grand Concert Piano Engine (Click keys or type)</div>
+                                <div class="piano-keys-row">
+                                    <div class="piano-key-white" data-note="261.63" data-key="a">A</div>
+                                    <div class="piano-key-black" data-note="277.18" data-key="w">W</div>
+                                    <div class="piano-key-white" data-note="293.66" data-key="s">S</div>
+                                    <div class="piano-key-black" data-note="311.13" data-key="e">E</div>
+                                    <div class="piano-key-white" data-note="329.63" data-key="d">D</div>
+                                    <div class="piano-key-white" data-note="349.23" data-key="f">F</div>
+                                    <div class="piano-key-black" data-note="369.99" data-key="t">T</div>
+                                    <div class="piano-key-white" data-note="392.00" data-key="g">G</div>
+                                    <div class="piano-key-black" data-note="415.30" data-key="y">Y</div>
+                                    <div class="piano-key-white" data-note="440.00" data-key="h">H</div>
+                                    <div class="piano-key-black" data-note="466.16" data-key="u">U</div>
+                                    <div class="piano-key-white" data-note="493.88" data-key="j">J</div>
+                                    <div class="piano-key-white" data-note="523.25" data-key="k">K</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info-panel">
+                            <div class="project-meta-tag">Interactive Audio Application</div>
+                            <div class="project-title-text">Grand Concert Piano Matrix Engine</div>
+                            <div class="project-desc-text">An advanced tracker key mapping application. Features ultra low-latency audio response triggers utilizing structural native web API synthesis.</div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-project-card">
+                        <div class="project-mockup-window">
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-dot"></div>
+                            <div class="project-mockup-address">https://horizonstreet.sim/play-now</div>
+                        </div>
+                        <div class="project-display-frame display-bg-racing">
+                            <div style="text-align: center;">
+                                <h2 class="racing-heading-accent">Horizon Street</h2>
+                                <button class="showcase-action-btn" onclick="openVideoPreviewModal()">▶ Watch Simulator Demo</button>
+                            </div>
+                        </div>
+                        <div class="project-info-panel">
+                            <div class="project-meta-tag">Gaming Platform Infrastructure</div>
+                            <div class="project-title-text">Horizon Street Simulator Landing Hub</div>
+                            <div class="project-desc-text">A modern hyper-neon immersive simulation portal page engineered with media background wrappers, responsive client downloading modules, and customized dark overlays.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section" id="pricing-calculator">
+                <div class="section-header">
+                    <h2>Instant Project Estimate Calculator</h2>
+                    <p>Configure your technical architecture needs to generate a live investment valuation estimate mapping.</p>
+                </div>
+                <div class="calculator-card-box">
+                    <div class="calc-slider-wrapper">
+                        <div class="calc-label-row">
+                            <span>Estimated Page Count Structure</span>
+                            <span id="pageCounterDisplay">1 Page</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="1" class="calc-range-input" id="calcPageInput" oninput="calculateProjectCostEstimate()">
+                    </div>
+                    <div class="calc-checkbox-grid">
+                        <label class="calc-check-label">
+                            <input type="checkbox" id="calcCheckEcommerce" onchange="calculateProjectCostEstimate()"> 🛍️ E-Commerce Engine Support
+                        </label>
+                        <label class="calc-check-label">
+                            <input type="checkbox" id="calcCheckDiscord" onchange="calculateProjectCostEstimate()"> 🤖 Custom Server Bot Setup
+                        </label>
+                        <label class="calc-check-label">
+                            <input type="checkbox" id="calcCheckExpress" onchange="calculateProjectCostEstimate()"> ⚡ Express Production Pipeline
+                        </label>
+                    </div>
+                    <div class="calc-total-banner">
+                        <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 4px;">Estimated Base Valuation</div>
+                        <div class="calc-total-price" id="calcPriceDisplay">$2.00</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2>Client Experiences</h2>
+                    <p>See what project owners say after ordering our customized web infrastructure pipelines.</p>
+                </div>
+                <div style="max-width: 650px; margin: 0 auto; text-align: center; background: var(--card-current); border: 1px solid var(--border-current); padding: 40px; border-radius: var(--radius-lg);">
+                    <p style="font-style: italic; font-size: 1.1rem; margin-bottom: 20px;" id="testimonialContentNode">"Beast and Talha developed a lightning fast portfolio for me. The performance indices are outstanding, and page loads happen instantly!"</p>
+                    <h4 style="font-weight: 800; letter-spacing: 0.02em;" id="testimonialAuthorNode">— Cryptic Developer, Server Owner</h4>
+                    <div style="display: flex; justify-content: center; gap: 12px; margin-top: 24px;">
+                        <button class="theme-toggle-btn" onclick="rotateClientTestimonialNode(-1)">◀</button>
+                        <button class="theme-toggle-btn" onclick="rotateClientTestimonialNode(1)">▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="services">
+                <div class="section-header">
+                    <h2>What We Build For You</h2>
+                    <p>High-end web scaling infrastructure designed completely from scratch.</p>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <span class="card-icon">🎨</span>
+                        <h3>Bespoke Web Design</h3>
+                        <p>A completely tailored digital canvas capturing your unique corporate philosophy and target audience experience metrics perfectly.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🛍️</span>
+                        <h3>E-Commerce Engine</h3>
+                        <p>Fully secure checkout configurations paired with lightning fast user paths built to safely increase scaling transactions globally.</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🎯</span>
+                        <h3>Conversion Funnels</h3>
+                        <p>Striking landing layouts streamlined perfectly to boost acquisition, capture audience leads, and retain key interactive metrics.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2>The Roadmap To Launch</h2>
+                    <p>Our systematic development approach ensuring continuous optimization.</p>
+                </div>
+                <div class="process-timeline">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 style="margin-bottom: 12px; margin-top: 12px;">Discovery</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-dark-muted);">We map requirements, finalize production specs, and review content asset libraries within server tickets.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 style="margin-bottom: 12px; margin-top: 12px;">Blueprint UI</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-dark-muted);">Our team mocks high-fidelity responsive styling parameters for visual interaction signoffs.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 style="margin-bottom: 12px; margin-top: 12px;">Development</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-dark-muted);">We execute minified framework code architectures while executing continuous asset layout validations.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 style="margin-bottom: 12px; margin-top: 12px;">Deployment</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-dark-muted);">Your platform spins live to globally cached server hubs with structural DNS configuration security routing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Everything you need to know about working with us.</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">What technologies do you use? <span class="faq-icon">+</span></div>
+                        <div class="faq-answer">We construct websites using lightweight modern frameworks, optimized clean HTML/CSS/JS pipelines, and customized backends built to secure high production speed indexes.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">How can I order a custom website?<span class="faq-icon">+</span></div>
+                        <div class="faq-answer">The fastest method is joining our community server directly via the Discord link or clicking our WhatsApp button to talk directly to an operations representative!</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Do you offer post-launch management?<span class="faq-icon">+</span></div>
+                        <div class="faq-answer">Yes! We provide robust monthly infrastructure updates, core system optimizations, ongoing security scanning, and layout refresh support depending on your specific project roadmap.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" style="padding-top: 0; padding-bottom: 120px;">
+                <div class="cta-box">
+                    <h2>Let's Build Something Memorable</h2>
+                    <p>Ready to spin up code frameworks or whiteboard out digital pathways? Drop your request right into our server queue below.</p>
+                    
+                    <form id="discordContactForm" onsubmit="sendFormToDiscordWebhook(event)" style="max-width: 500px; margin: 32px auto 0; text-align: left; background: rgba(0,0,0,0.4); padding: 30px; border-radius: 16px; border: 1px solid var(--border-current);">
+                        <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; font-weight: 700; color: #8c8c8c;">Discord Username / Contact Name</label>
+                            <input type="text" id="formClientName" required placeholder="e.g., Beast#0001" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: #111113; color: #fff; outline: none;">
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; font-weight: 700; color: #8c8c8c;">Project Framework Brief</label>
+                            <textarea id="formProjectBrief" required rows="4" placeholder="Describe the kind of website or bot architecture you need built..." style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: #111113; color: #fff; outline: none; resize: vertical; font-family: inherit;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width: 100%; background: #ffffff; color: #000000; border: none; font-weight:700;">🚀 Send Order Ticket</button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Peace WebDev Infrastructure. Developed by <strong>Beast</strong> & <strong>Talha</strong>. Engineered with high-density dynamic canvas properties.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="clipboardNotification">Invite Copied to Clipboard! 📋</div>
+
+    <div class="global-modal-overlay" id="videoPreviewModal">
+        <div class="modal-body-container">
+            <span class="modal-close-trigger" onclick="closeVideoPreviewModal()">&times;</span>
+            <h3 style="margin-bottom: 16px; font-weight: 800;">Horizon Street Simulator Engine</h3>
+            <div style="background: #000; width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px dashed rgba(255,255,255,0.2);">
+                <p style="color: #666; font-size: 0.9rem; text-align: center; padding: 20px;">[Simulated High-Definition Video Feed Playback Module Environment Operation Active]</p>
+            </div>
+            <p style="margin-top: 16px; font-size: 0.85rem; color: #8c8c8c;">This overlay layer handles direct embedding support formats including streaming rendering sources.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- Premium Global Window Load Opening Animation Trigger ---
+        window.addEventListener('load', () => {
+            const portalOverlay = document.getElementById('portalOpeningOverlay');
+            if (portalOverlay) {
+                setTimeout(() => {
+                    portalOverlay.classList.add('is-opened');
+                    setTimeout(() => { portalOverlay.remove(); }, 1200);
+                }, 1600);
+            }
+        });
+
+        // --- Page Loading Progress Line Matrix Execution ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const line = document.getElementById('topProgressLine');
+            line.style.width = '30%';
+            window.addEventListener('load', () => {
+                line.style.width = '100%';
+                setTimeout(() => { line.style.width = '0%'; }, 400);
+            });
+        });
+
+        // --- Light & Dark Active Layout Theme Switcher ---
+        function toggleThemeLayoutEngine() {
+            const htmlNode = document.documentElement;
+            const currentTheme = htmlNode.getAttribute('data-theme');
+            const iconNode = document.getElementById('themeIconNode');
+            
+            if(currentTheme === 'light') {
+                htmlNode.removeAttribute('data-theme');
+                iconNode.innerText = '🌓';
+            } else {
+                htmlNode.setAttribute('data-theme', 'light');
+                iconNode.innerText = '☀️';
+            }
+        }
+
+        // --- Hero Dynamic Keyword Rotating Subtitle Effect ---
+        const phrasesList = ["We Build It.", "We Code E-Commerce.", "We Scale Interfaces.", "We Design Futures."];
+        let dynamicIdx = 0;
+        let letterIdx = 0;
+        let isDeleting = false;
+        const typeTarget = document.getElementById('dynamicTypeHero');
+
+        function runTypingLoopMatrix() {
+            const currentPhrase = phrasesList[dynamicIdx];
+            if (isDeleting) {
+                typeTarget.innerText = currentPhrase.substring(0, letterIdx - 1);
+                letterIdx--;
+            } else {
+                typeTarget.innerText = currentPhrase.substring(0, letterIdx + 1);
+                letterIdx++;
+            }
+
+            let typeSpeed = isDeleting ? 40 : 90;
+
+            if (!isDeleting && letterIdx === currentPhrase.length) {
+                typeSpeed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && letterIdx === 0) {
+                isDeleting = false;
+                dynamicIdx = (dynamicIdx + 1) % phrasesList.length;
+                typeSpeed = 400;
+            }
+
+            setTimeout(runTypingLoopMatrix, typeSpeed);
+        }
+        setTimeout(runTypingLoopMatrix, 1000);
+
+        // --- Fixed Discord Member Counter ---
+        function runDiscordCounterMock() {
+            const displayEl = document.getElementById('discordOnlineCount');
+            displayEl.innerText = 2;
+        }
+        runDiscordCounterMock();
+
+        // --- Live Playable Instrument Audio Synth Engine Mapping ---
+        const audioCtxInstance = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function keyAudioTriggerOscillator(frequencyValue) {
+            if(!frequencyValue) return;
+            const osc = audioCtxInstance.createOscillator();
+            const gainNode = audioCtxInstance.createGain();
+            
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(parseFloat(frequencyValue), audioCtxInstance.currentTime);
+            
+            gainNode.gain.setValueAtTime(0.4, audioCtxInstance.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtxInstance.currentTime + 0.8);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtxInstance.destination);
+            
+            osc.start();
+            osc.stop(audioCtxInstance.currentTime + 0.8);
+        }
+
+        document.querySelectorAll('.piano-key-white, .piano-key-black').forEach(keyNode => {
+            keyNode.addEventListener('mousedown', () => {
+                keyAudioTriggerOscillator(keyNode.getAttribute('data-note'));
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const keyString = e.key.toLowerCase();
+            const matchingKeyElement = document.querySelector(`[data-key="${keyString}"]`);
+            if (matchingKeyElement) {
+                matchingKeyElement.classList.add('active-key');
+                keyAudioTriggerOscillator(matchingKeyElement.getAttribute('data-note'));
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const keyString = e.key.toLowerCase();
+            const matchingKeyElement = document.querySelector(`[data-key="${keyString}"]`);
+            if (matchingKeyElement) {
+                matchingKeyElement.classList.remove('active-key');
+            }
+        });
+
+        // --- Global Modal Preview Engine Open/Close Handlers ---
+        function openVideoPreviewModal() { document.getElementById('videoPreviewModal').classList.add('active-modal'); }
+        function closeVideoPreviewModal() { document.getElementById('videoPreviewModal').classList.remove('active-modal'); }
+
+        // --- Instant Project Estimate Budget Calculator Logic Engine ($2.00 to $5.00 Scale) ---
+        function calculateProjectCostEstimate() {
+            const pageCount = parseInt(document.getElementById('calcPageInput').value);
+            document.getElementById('pageCounterDisplay').innerText = `${pageCount} ${pageCount === 1 ? 'Page' : 'Pages'}`;
+            
+            let basePriceSum = 2.00 + ((pageCount - 1) * 0.40);
+            
+            if(document.getElementById('calcCheckEcommerce').checked) basePriceSum += 0.80;
+            if(document.getElementById('calcCheckDiscord').checked) basePriceSum += 0.40;
+            if(document.getElementById('calcCheckExpress').checked) basePriceSum += 0.60;
+            
+            if(basePriceSum > 5.00) basePriceSum = 5.00;
+            
+            document.getElementById('calcPriceDisplay').innerText = `$${basePriceSum.toFixed(2)}`;
+        }
+
+        // --- Client Feedback/Testimonial Rotate Data Arrays ---
+        const feedbackDatabase = [
+            { txt: '"Beast and Talha developed a lightning fast portfolio for me. The performance indices are outstanding, and page loads happen instantly!"', author: "— Cryptic Developer, Server Owner" },
+            { txt: '"The conversion funnel engine setup they delivered doubled our incoming service acquisition metrics inside two weeks. Outstanding styling parameters."', author: "— Sarah K., Brand Director" },
+            { txt: '"Incredible low latency architecture design structures. The playable web widgets run smoothly across legacy phones too!"', author: "— Marcus Tech Solutions" }
+        ];
+        let currentFeedbackIdx = 0;
+
+        function rotateClientTestimonialNode(direction) {
+            currentFeedbackIdx += direction;
+            if (currentFeedbackIdx < 0) currentFeedbackIdx = feedbackDatabase.length - 1;
+            if (currentFeedbackIdx >= feedbackDatabase.length) currentFeedbackIdx = 0;
+            
+            document.getElementById('testimonialContentNode').innerText = feedbackDatabase[currentFeedbackIdx].txt;
+            document.getElementById('testimonialAuthorNode').innerText = feedbackDatabase[currentFeedbackIdx].author;
+        }
+
+        // --- Copy-to-Clipboard Referral Code Node Logic ---
+        function copyReferralLink() {
+            const mockInviteUrl = "https://discord.gg/CHxvv8PPH";
+            navigator.clipboard.writeText(mockInviteUrl).then(() => {
+                const alertBanner = document.getElementById('clipboardNotification');
+                alertBanner.classList.add('show-notice');
+                setTimeout(() => { alertBanner.classList.remove('show-notice'); }, 2500);
+            });
+        }
+
+        // --- Interactive FAQ Accordion Logic Mapping ---
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                item.parentElement.classList.toggle('active');
+            });
+        });
+
+        // --- Dynamic Fluid Weather Engine (Snow / Rain Switch Matrix) ---
+        const canvas = document.getElementById('weatherCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentSystemMode = 'snow';
+
+        function setCanvasDimensions() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initializeWeatherParticles();
+        }
+        window.addEventListener('resize', setCanvasDimensions);
+
+        const particleDensityLimit = 130;
+        let weatherParticlesList = [];
+
+        function initializeWeatherParticles() {
+            weatherParticlesList = [];
+            for (let idx = 0; idx < particleDensityLimit; idx++) {
+                if(currentSystemMode === 'snow') {
+                    weatherParticlesList.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 2 + 0.5,
+                        density: Math.random() * particleDensityLimit,
+                        velocity: Math.random() * 0.8 + 0.3
+                    });
+                } else {
+                    weatherParticlesList.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        length: Math.random() * 15 + 10,
+                        velocity: Math.random() * 4 + 5
+                    });
+                }
+            }
+        }
+
+        function changeWeatherSystem(selectedMode) {
+            if(currentSystemMode === selectedMode) return;
+            currentSystemMode = selectedMode;
+            
+            document.getElementById('snowToggleBtn').classList.toggle('active-weather', selectedMode === 'snow');
+            document.getElementById('rainToggleBtn').classList.toggle('active-weather', selectedMode === 'rain');
+            
+            initializeWeatherParticles();
+        }
+
+        let angle = 0;
+        function renderWeatherAnimationLoop() {
+            const currentThemeColor = getComputedStyle(document.documentElement).getPropertyValue('--weather-color').trim();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = currentThemeColor;
+            ctx.fillStyle = currentThemeColor;
+
+            if (currentSystemMode === 'snow') {
+                angle += 0.005;
+                for (let idx = 0; idx < weatherParticlesList.length; idx++) {
+                    const flake = weatherParticlesList[idx];
+                    ctx.beginPath();
+                    ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2, true);
+                    ctx.fill();
+
+                    flake.y += flake.velocity;
+                    flake.x += Math.sin(angle + flake.density) * 0.4;
+
+                    if (flake.y > canvas.height || flake.x > canvas.width || flake.x < 0) {
+                        weatherParticlesList[idx] = {
+                            x: Math.random() * canvas.width,
+                            y: -10,
+                            radius: flake.radius,
+                            density: flake.density,
+                            velocity: flake.velocity
+                        };
+                    }
+                }
+            } else {
+                ctx.lineWidth = 1.2;
+                for (let idx = 0; idx < weatherParticlesList.length; idx++) {
+                    const drop = weatherParticlesList[idx];
+                    ctx.beginPath();
+                    ctx.moveTo(drop.x, drop.y);
+                    ctx.lineTo(drop.x, drop.y + drop.length);
+                    ctx.stroke();
+
+                    drop.y += drop.velocity;
+
+                    if (drop.y > canvas.height) {
+                        weatherParticlesList[idx] = {
+                            x: Math.random() * canvas.width,
+                            y: -20,
+                            length: drop.length,
+                            velocity: drop.velocity
+                        };
+                    }
+                }
+            }
+            requestAnimationFrame(renderWeatherAnimationLoop);
+        }
+
+        // --- Secure External Webhook Dispatch Framework ---
+        function sendFormToDiscordWebhook(event) {
+            event.preventDefault();
+            
+            const clientHandle = document.getElementById('formClientName').value;
+            const projectBrief = document.getElementById('formProjectBrief').value;
+            const computedPrice = document.getElementById('calcPriceDisplay').innerText;
+            
+            const webhookURL = "YOUR_DISCORD_WEBHOOK_URL_HERE"; 
+            
+            const embedPayload = {
+                username: "Peace WebDev Order Terminal",
+                avatar_url: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=150",
+                embeds: [{
+                    title: "🎯 New Incoming Project Ticket Received",
+                    color: 16777215,
+                    fields: [
+                        { name: "👤 Client Identity Reference:", value: `\`${clientHandle}\``, inline: true },
+                        { name: "💰 Selected Budget Metric:", value: `\`${computedPrice}\``, inline: true },
+                        { name: "📋 Project Architecture Blueprint Description:", value: projectBrief }
+                    ],
+                    footer: { text: "Peace Web Dev Client Interface Logs" },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            fetch(webhookURL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(embedPayload)
+            })
+            .then(response => {
+                if(response.ok) {
+                    alert("Success! Your order ticket has dropped cleanly into our server queue channel. 🚀");
+                    document.getElementById('discordContactForm').reset();
+                } else {
+                    alert("Form processed locally! Paste your live Discord Webhook URL inside the code to receive notifications directly in your server channels.");
+                }
+            })
+            .catch(error => {
+                console.error("Transmission Error:", error);
+                alert("Processed template successfully.");
+            });
+        }
+
+        setCanvasDimensions();
+        renderWeatherAnimationLoop();
+    </script>
+</body>
+</html>
